@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Furniture AR Viewer</title>
+
+<!-- Google Model Viewer -->
+<script type="module"
+src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
+</script>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#111;
+    color:white;
+    text-align:center;
+}
+
+h1{
+    margin-top:30px;
+    margin-bottom:40px;
+    font-size:40px;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#1b1b1b;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 0 20px rgba(0,188,212,.3);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.details{
+    padding:20px;
+}
+
+.details h2{
+    margin-bottom:15px;
+    font-size:22px;
+}
+
+button{
+    padding:14px 25px;
+    border:none;
+    border-radius:12px;
+    background:#00bcd4;
+    color:white;
+    font-size:17px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#0097a7;
+}
+
+model-viewer{
+    width:1px;
+    height:1px;
+    opacity:0;
+    position:absolute;
+}
+
+</style>
+</head>
+<body>
+
+<h1>Furniture AR Viewer</h1>
+
+<div class="container">
+
+    <!-- Chair -->
+    <div class="card">
+        <img src="assets/chair.png">
+        <div class="details">
+            <h2>Chair</h2>
+            <button onclick="openAR('models/chair.glb')">
+                View in AR
+            </button>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="card">
+        <img src="assets/table.png">
+        <div class="details">
+            <h2>Table</h2>
+            <button onclick="openAR('models/table.glb')">
+                View in AR
+            </button>
+        </div>
+    </div>
+
+    <!-- Bed -->
+    <div class="card">
+        <img src="assets/bed.png">
+        <div class="details">
+            <h2>Bed</h2>
+            <button onclick="openAR('models/bed.glb')">
+                View in AR
+            </button>
+        </div>
+    </div>
+
+    <!-- Sofa -->
+    <div class="card">
+        <img src="assets/sofa.png">
+        <div class="details">
+            <h2>Sofa</h2>
+            <button onclick="openAR('models/sofa.glb')">
+                View in AR
+            </button>
+        </div>
+    </div>
+
+    <!-- Locker -->
+    <div class="card">
+        <img src="assets/locker.png">
+        <div class="details">
+            <h2>Locker</h2>
+            <button onclick="openAR('models/locker.glb')">
+                View in AR
+            </button>
+        </div>
+    </div>
+
+    <!-- TV -->
+    <div class="card">
+        <img src="assets/tv.png">
+        <div class="details">
+            <h2>TV</h2>
+            <button onclick="openAR('models/tv.glb')">
+                View in AR
+            </button>
+        </div>
+    </div>
+
+    <!-- Armchair -->
+    <div class="card">
+        <img src="assets/armchair.png">
+        <div class="details">
+            <h2>Armchair</h2>
+            <button onclick="openAR('models/armchair.glb')">
+                View in AR
+            </button>
+        </div>
+    </div>
+
+    <!-- Carpet -->
+    <div class="card">
+        <img src="assets/carpet.png">
+        <div class="details">
+            <h2>Carpet</h2>
+            <button onclick="openAR('models/carpet.glb')">
+                View in AR
+            </button>
+        </div>
+    </div>
+
+    <!-- Dressing Table -->
+    <div class="card">
+        <img src="assets/dressing_table.png">
+        <div class="details">
+            <h2>Dressing Table</h2>
+            <button onclick="openAR('models/dressing_table.glb')">
+                View in AR
+            </button>
+        </div>
+    </div>
+
+    <!-- L Kitchen -->
+    <div class="card">
+        <img src="assets/l_kitchen.png">
+        <div class="details">
+            <h2>L Kitchen</h2>
+            <button onclick="openAR('models/l_kitchen.glb')">
+                View in AR
+            </button>
+        </div>
+    </div>
+
+    <!-- Modular Kitchen -->
+    <div class="card">
+        <img src="assets/modular_kitchen.png">
+        <div class="details">
+            <h2>Modular Kitchen</h2>
+            <button onclick="openAR('models/modular_kitchen.glb')">
+                View in AR
+            </button>
+        </div>
+    </div>
+
+    <!-- Flower Pot -->
+    <div class="card">
+        <img src="assets/flowerpot.png">
+        <div class="details">
+            <h2>Flower Pot</h2>
+            <button onclick="openAR('models/flowerpot.glb')">
+                View in AR
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<!-- Hidden Model Viewer -->
+<model-viewer
+id="viewer"
+ar
+ar-modes="scene-viewer webxr quick-look"
+camera-controls>
+</model-viewer>
+
+<script>
+
+const viewer = document.getElementById("viewer");
+
+function openAR(modelFile){
+
+    viewer.src = modelFile;
+
+    // Open directly in AR
+    viewer.activateAR();
+
+}
+
+</script>
+
+</body>
+</html>
