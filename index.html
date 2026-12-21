@@ -1,87 +1,265 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Furniture AR Test</title>
+<title>Furniture AR Viewer</title>
 
-    <script type="module"
-    src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
-    </script>
+<script type="module"
+src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
+</script>
 
-    <style>
-        body {
-            margin: 0;
-            padding: 20px;
-            background: #111;
-            color: white;
-            font-family: Arial;
-            text-align: center;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
 
-        model-viewer {
-            width: 100%;
-            height: 75vh;
-            min-height: 400px;
-            background: #222;
-            border-radius: 15px;
-        }
+body {
+    background: #111;
+    color: white;
+    text-align: center;
+}
 
-        button {
-            background: #00bcd4;
-            color: white;
-            border: 0;
-            padding: 15px 25px;
-            border-radius: 10px;
-            font-size: 17px;
-        }
+h1 {
+    margin: 30px 10px;
+    color: #00bcd4;
+    font-size: 32px;
+}
 
-        #status {
-            margin: 15px;
-        }
-    </style>
+.container {
+    width: 92%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding-bottom: 30px;
+}
+
+.card {
+    background: #1b1b1b;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(0,188,212,.2);
+}
+
+.card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+}
+
+.details {
+    padding: 18px;
+}
+
+.details h2 {
+    margin-bottom: 15px;
+}
+
+button {
+    border: none;
+    border-radius: 10px;
+    padding: 13px 20px;
+    background: #00bcd4;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0097a7;
+}
+
+#viewerSection {
+    display: none;
+    width: 92%;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 15px;
+    background: #1b1b1b;
+    border-radius: 18px;
+}
+
+model-viewer {
+    width: 100%;
+    height: 450px;
+    background: #292929;
+    border-radius: 12px;
+}
+
+#status {
+    padding: 15px;
+    color: #00bcd4;
+}
+
+.ar-button {
+    position: absolute;
+    bottom: 20px;
+    right: 15px;
+    padding: 14px 20px;
+    background: #00bcd4;
+    color: white;
+}
+
+.close {
+    background: #e53935;
+    margin: 15px;
+}
+
+@media(max-width:600px) {
+    .container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .card img {
+        height: 120px;
+    }
+
+    .details {
+        padding: 12px 5px;
+    }
+
+    .details h2 {
+        font-size: 17px;
+    }
+
+    .details button {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    model-viewer {
+        height: 380px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<h2>Furniture AR Test</h2>
+<h1>Furniture AR Viewer</h1>
 
-<p id="status">Loading 3D model...</p>
-
-<model-viewer
-    id="viewer"
-    src="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
-    ar
-    ar-modes="scene-viewer quick-look webxr"
-    camera-controls
-    auto-rotate
-    shadow-intensity="1">
-
-    <button slot="ar-button">
-        VIEW IN YOUR ROOM
-    </button>
-
-</model-viewer>
+<div class="container">
 
 <script>
+const furniture = [
+    ["Chair", "chair"],
+    ["Table", "table"],
+    ["Bed", "bed"],
+    ["Sofa", "sofa"],
+    ["Locker", "locker"],
+    ["TV", "tv"],
+    ["Armchair", "armchair"],
+    ["Carpet", "carpet"],
+    ["Dressing Table", "dressing_table"],
+    ["L Kitchen", "l_kitchen"],
+    ["Modular Kitchen", "modular_kitchen"],
+    ["Flower Pot", "flowerpot"]
+];
 
+document.write(
+    furniture.map(([name, file]) => `
+        <div class="card">
+            <img src="assets/${file}.png" alt="${name}">
+            <div class="details">
+                <h2>${name}</h2>
+                <button onclick="openFurniture('${name}', '${file}')">
+                    View in AR
+                </button>
+            </div>
+        </div>
+    `).join("")
+);
+</script>
+
+</div>
+
+<section id="viewerSection">
+
+    <h2 id="viewerTitle">Furniture Preview</h2>
+
+    <p id="status">Select furniture</p>
+
+    <model-viewer
+        id="viewer"
+        camera-controls
+        auto-rotate
+        ar
+        ar-modes="scene-viewer webxr quick-look"
+        ar-scale="auto"
+        shadow-intensity="1"
+        exposure="1"
+        loading="eager"
+        alt="3D furniture model">
+
+        <button slot="ar-button" class="ar-button">
+            VIEW IN YOUR ROOM
+        </button>
+
+    </model-viewer>
+
+    <button class="close" onclick="closeViewer()">
+        Close Viewer
+    </button>
+
+</section>
+
+<script>
 const viewer = document.getElementById("viewer");
+const section = document.getElementById("viewerSection");
 const status = document.getElementById("status");
+const title = document.getElementById("viewerTitle");
+
+function openFurniture(name, file) {
+
+    section.style.display = "block";
+
+    title.textContent = name + " Preview";
+    status.textContent = "Loading model...";
+
+    viewer.src = "models/" + file + ".glb";
+
+    section.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
 
 viewer.addEventListener("load", () => {
-    status.innerText = "Model loaded. Tap VIEW IN YOUR ROOM.";
+
+    status.textContent = viewer.canActivateAR
+        ? "Model loaded. AR is available. Tap VIEW IN YOUR ROOM."
+        : "Model loaded. AR is not available on this browser/device.";
+
 });
 
 viewer.addEventListener("error", () => {
-    status.innerText = "Model loading failed.";
+
+    status.textContent =
+        "Model loading failed. Check your GLB file and path.";
+
 });
 
 viewer.addEventListener("ar-status", (event) => {
-    status.innerText = "AR Status: " + event.detail.status;
+
+    status.textContent = "AR: " + event.detail.status;
+
 });
 
+function closeViewer() {
+
+    viewer.pause();
+    viewer.removeAttribute("src");
+
+    section.style.display = "none";
+
+}
 </script>
 
 </body>
