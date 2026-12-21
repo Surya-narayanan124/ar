@@ -7,8 +7,9 @@
 
 <title>Furniture AR Explorer</title>
 
+<!-- Google Model Viewer -->
 <script type="module"
-src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
+src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js">
 </script>
 
 <style>
@@ -20,23 +21,23 @@ src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
 
 body {
     font-family: Arial, sans-serif;
-    background: #f4f6f5;
-    color: #202b25;
+    background: #f3f6f4;
+    color: #20352a;
 }
 
 header {
     background: #123d2b;
     color: white;
-    padding: 20px;
+    padding: 24px 15px;
     text-align: center;
 }
 
 header h1 {
-    font-size: 25px;
+    font-size: 26px;
 }
 
 header p {
-    margin-top: 7px;
+    margin-top: 8px;
     color: #d3e6d9;
 }
 
@@ -47,32 +48,32 @@ header p {
 }
 
 .section-title {
-    margin: 20px 0;
+    margin: 15px 0;
 }
 
 .products {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 15px;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 14px;
 }
 
 .product {
     background: white;
-    padding: 18px 10px;
+    border: 2px solid transparent;
     border-radius: 12px;
+    padding: 18px 10px;
     text-align: center;
-    border: 1px solid #ddd;
     cursor: pointer;
     transition: 0.2s;
 }
 
 .product:hover {
-    border-color: #16834f;
     transform: translateY(-3px);
+    border-color: #16834f;
 }
 
 .product.active {
-    border: 2px solid #16834f;
+    border-color: #16834f;
     background: #eaf6ef;
 }
 
@@ -88,8 +89,8 @@ header p {
 .viewer-card {
     margin-top: 25px;
     background: white;
-    padding: 15px;
     border-radius: 15px;
+    padding: 16px;
     box-shadow: 0 3px 15px #00000012;
 }
 
@@ -99,30 +100,40 @@ header p {
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
+}
+
+.viewer-heading h2 {
+    font-size: 21px;
+}
+
+.viewer-heading span {
+    color: #777;
+    font-size: 13px;
 }
 
 model-viewer {
     width: 100%;
-    height: 420px;
+    height: 440px;
     background: #edf2ef;
     border-radius: 12px;
     --poster-color: #edf2ef;
 }
 
 #status {
-    padding: 12px;
     margin-top: 12px;
-    background: #edf2ef;
+    padding: 13px;
     border-radius: 8px;
+    background: #edf2ef;
     font-size: 14px;
+    line-height: 1.5;
     overflow-wrap: anywhere;
 }
 
 .controls {
     display: flex;
-    gap: 10px;
     flex-wrap: wrap;
+    gap: 10px;
     margin-top: 15px;
 }
 
@@ -133,6 +144,11 @@ button {
     cursor: pointer;
     font-size: 14px;
     font-weight: bold;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 .ar-button {
@@ -146,7 +162,19 @@ button {
 }
 
 model-viewer::part(default-ar-button) {
-    display: none;
+    background: #147c48;
+    color: white;
+    border-radius: 8px;
+    padding: 12px 18px;
+}
+
+.info {
+    margin-top: 18px;
+    padding: 15px;
+    background: #e8f4ec;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.6;
 }
 
 footer {
@@ -161,11 +189,15 @@ footer {
     }
 
     model-viewer {
-        height: 340px;
+        height: 350px;
     }
 
     header h1 {
-        font-size: 21px;
+        font-size: 22px;
+    }
+
+    .controls button {
+        flex: 1;
     }
 }
 </style>
@@ -178,19 +210,20 @@ footer {
     <p>Explore furniture in 3D and try it in your space</p>
 </header>
 
-<div class="container">
+<main class="container">
 
-    <h2 class="section-title">Choose Furniture</h2>
+    <h2 class="section-title">Choose Your Furniture</h2>
 
     <div class="products" id="products"></div>
 
-    <div class="viewer-card">
+    <section class="viewer-card">
 
         <div class="viewer-heading">
-            <h2 id="modelTitle">Select Furniture</h2>
+            <h2 id="modelTitle">Chair</h2>
             <span>360° 3D Viewer</span>
         </div>
 
+        <!-- Main 3D and AR viewer -->
         <model-viewer
             id="viewer"
             camera-controls
@@ -200,35 +233,54 @@ footer {
             shadow-intensity="1"
             exposure="1"
             environment-image="neutral"
+            camera-orbit="0deg 75deg 105%"
+            field-of-view="30deg"
             ar
             ar-modes="scene-viewer webxr"
             ar-scale="auto"
             loading="eager"
-            alt="3D furniture model">
+            alt="Interactive 3D furniture model">
 
+            <!-- Built-in AR button -->
             <button slot="ar-button" class="ar-button">
                 View in your space
             </button>
 
         </model-viewer>
 
-        <div id="status">
-            Select a furniture item to load its 3D model.
+        <div id="status" role="status" aria-live="polite">
+            Loading furniture...
         </div>
 
         <div class="controls">
-            <button class="ar-button" onclick="tryAR()">
+
+            <button
+                id="tryAR"
+                class="ar-button"
+                onclick="tryAR()"
+                disabled>
                 Try AR on Android
             </button>
 
-            <button class="reset-button" onclick="resetView()">
+            <button
+                class="reset-button"
+                onclick="resetView()">
                 Reset View
             </button>
+
         </div>
 
-    </div>
+        <div class="info">
+            <strong>How to use:</strong><br>
+            • Drag to rotate furniture.<br>
+            • Pinch to zoom on mobile.<br>
+            • Tap Try AR to launch supported Android AR.<br>
+            • If AR is unavailable, continue exploring in 3D.
+        </div>
 
-</div>
+    </section>
+
+</main>
 
 <footer>
     Furniture AR Explorer | 3D Furniture Experience
@@ -251,33 +303,45 @@ const furniture = [
 ];
 
 const viewer = document.getElementById("viewer");
+const productsBox = document.getElementById("products");
 const statusBox = document.getElementById("status");
 const titleBox = document.getElementById("modelTitle");
-const productsBox = document.getElementById("products");
+const arButton = document.getElementById("tryAR");
 
 let selectedModel = null;
 let selectedModelURL = null;
+let modelLoaded = false;
 
 function showStatus(message) {
     statusBox.textContent = message;
 }
 
 function createProducts() {
+
     furniture.forEach((item, index) => {
+
         const card = document.createElement("div");
 
         card.className = "product";
-        card.innerHTML = `
-            <div class="emoji">${item.icon}</div>
-            <h3>${item.name}</h3>
-        `;
+
+        const emoji = document.createElement("div");
+        emoji.className = "emoji";
+        emoji.textContent = item.icon;
+
+        const name = document.createElement("h3");
+        name.textContent = item.name;
+
+        card.appendChild(emoji);
+        card.appendChild(name);
 
         card.addEventListener("click", () => {
-            document.querySelectorAll(".product").forEach(el => {
-                el.classList.remove("active");
+
+            document.querySelectorAll(".product").forEach(element => {
+                element.classList.remove("active");
             });
 
             card.classList.add("active");
+
             loadFurniture(item);
         });
 
@@ -290,114 +354,145 @@ function createProducts() {
     });
 }
 
-async function loadFurniture(item) {
+function loadFurniture(item) {
+
     selectedModel = item;
+    modelLoaded = false;
+
+    arButton.disabled = true;
+
+    titleBox.textContent = item.name;
 
     const modelURL = new URL(
-        "/models/" + item.file + ".glb",
-        window.location.origin
+        "models/" + item.file + ".glb",
+        document.baseURI
     ).href;
 
     selectedModelURL = modelURL;
 
-    titleBox.textContent = item.name;
-    showStatus("Checking model file...");
+    showStatus("Loading " + item.name + " model...");
 
-    try {
-        const response = await fetch(modelURL, {
-            method: "GET",
-            cache: "no-store"
-        });
+    console.log("Loading GLB:", modelURL);
 
-        if (!response.ok) {
-            throw new Error(
-                "HTTP " + response.status +
-                " - Model file not found"
-            );
-        }
+    // Remove old model before loading new model
+    viewer.removeAttribute("src");
 
-        const contentType = response.headers.get("content-type") || "";
-
-        if (contentType.includes("text/html")) {
-            throw new Error(
-                "Received HTML instead of GLB. Check the Vercel model path."
-            );
-        }
-
-        viewer.src = modelURL;
-
-        showStatus("Model file found. Loading 3D furniture...");
-
-    } catch (error) {
-        viewer.removeAttribute("src");
-
-        showStatus("MODEL ERROR: " + error.message);
-        console.error(error);
-    }
+    // Load the selected GLB
+    viewer.src = modelURL;
 }
 
 viewer.addEventListener("load", () => {
+
+    modelLoaded = true;
+
+    arButton.disabled = false;
+
     showStatus(
         selectedModel.name +
-        " loaded successfully. Rotate and zoom to explore."
+        " loaded successfully! Rotate and zoom to explore."
     );
+
+    console.log("Model loaded:", selectedModelURL);
 });
 
 viewer.addEventListener("error", (event) => {
+
+    modelLoaded = false;
+    arButton.disabled = true;
+
     showStatus(
-        "3D model could not be decoded. Check that the GLB file is valid."
+        "Model loading failed. Check the GLB file, file name and Vercel path."
     );
-    console.error("Model viewer error:", event);
+
+    console.error("Model loading error:", event);
+});
+
+viewer.addEventListener("ar-status", (event) => {
+
+    console.log("AR status:", event.detail.status);
+
+    const status = event.detail.status;
+
+    if (status === "session-started") {
+        showStatus("AR session started. Place your furniture in the room.");
+    }
+
+    if (status === "object-placed") {
+        showStatus("Furniture placed successfully!");
+    }
+
+    if (status === "failed") {
+        showStatus(
+            "AR could not start. Check Android AR compatibility. " +
+            "Your 3D viewer is still available."
+        );
+    }
+
+    if (status === "not-presenting") {
+        showStatus("AR closed. You can continue viewing the 3D model.");
+    }
 });
 
 function resetView() {
+
     viewer.cameraOrbit = "0deg 75deg 105%";
     viewer.cameraTarget = "auto auto auto";
     viewer.fieldOfView = "30deg";
+
+    viewer.resetTurntableRotation();
+
 }
 
 function tryAR() {
 
-    if (!selectedModelURL || !selectedModel) {
-        showStatus("Please select a furniture model first.");
+    if (!selectedModel || !selectedModelURL || !modelLoaded) {
+        showStatus("Please wait until the furniture model has loaded.");
         return;
     }
 
-    const isAndroid = /android/i.test(navigator.userAgent);
+    if (!window.isSecureContext) {
+        showStatus("AR requires a secure HTTPS website.");
+        return;
+    }
 
-    if (!isAndroid) {
+    if (!/android/i.test(navigator.userAgent)) {
         showStatus(
-            "This AR launch button is designed for Android. " +
-            "You can still explore the 3D model here."
+            "This AR launch is intended for Android. " +
+            "You can still use the 3D viewer."
         );
         return;
     }
 
-    const fallbackURL = new URL(
-        window.location.pathname,
-        window.location.origin
-    ).href;
+    // Do not await another operation before this call.
+    // It must be triggered directly by the user's button tap.
+    try {
+        const result = viewer.activateAR();
 
-    const sceneURL =
-        "intent://arvr.google.com/scene-viewer/1.0" +
-        "?file=" + encodeURIComponent(selectedModelURL) +
-        "&mode=ar_preferred" +
-        "&title=" + encodeURIComponent(selectedModel.name) +
-        "#Intent;" +
-        "scheme=https;" +
-        "package=com.google.android.googlequicksearchbox;" +
-        "action=android.intent.action.VIEW;" +
-        "S.browser_fallback_url=" +
-        encodeURIComponent(fallbackURL) +
-        ";end;";
+        if (result && typeof result.catch === "function") {
+            result.catch(error => {
+                console.error("AR activation error:", error);
 
-    showStatus("Opening Google Scene Viewer...");
+                showStatus(
+                    "AR launch failed. Your device may not support " +
+                    "Scene Viewer or WebXR. Continue in 3D mode."
+                );
+            });
+        }
 
-    // Must run directly from the user's button tap.
-    window.location.href = sceneURL;
+        showStatus("Requesting Android AR experience...");
+
+    } catch (error) {
+
+        console.error("AR error:", error);
+
+        showStatus(
+            "Unable to start AR. Check device compatibility and Chrome."
+        );
+    }
 }
 
 createProducts();
+
 </script>
 
 </body>
