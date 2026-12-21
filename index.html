@@ -1,7 +1,9 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -12,6 +14,7 @@ src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
 </script>
 
 <style>
+
 * {
     margin: 0;
     padding: 0;
@@ -20,37 +23,52 @@ src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
 }
 
 body {
-    background: #111;
+    background: #101114;
     color: white;
     text-align: center;
 }
 
-h1 {
-    margin: 30px 10px;
+header {
+    padding: 30px 10px;
+}
+
+header h1 {
     color: #00bcd4;
-    font-size: 32px;
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+header p {
+    color: #aaa;
 }
 
 .container {
     width: 92%;
+    max-width: 1300px;
     margin: auto;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-    padding-bottom: 30px;
+    gap: 22px;
+    padding-bottom: 40px;
 }
 
 .card {
-    background: #1b1b1b;
+    background: #1b1d22;
     border-radius: 18px;
     overflow: hidden;
-    box-shadow: 0 0 15px rgba(0,188,212,.2);
+    box-shadow: 0 0 18px rgba(0,188,212,.15);
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
 }
 
 .card img {
     width: 100%;
-    height: 170px;
+    height: 180px;
     object-fit: cover;
+    background: #292b30;
 }
 
 .details {
@@ -59,12 +77,13 @@ h1 {
 
 .details h2 {
     margin-bottom: 15px;
+    font-size: 21px;
 }
 
 button {
     border: none;
-    border-radius: 10px;
     padding: 13px 20px;
+    border-radius: 10px;
     background: #00bcd4;
     color: white;
     font-size: 15px;
@@ -75,26 +94,38 @@ button:hover {
     background: #0097a7;
 }
 
+button:disabled {
+    background: #555;
+    cursor: not-allowed;
+}
+
 #viewerSection {
     display: none;
     width: 92%;
-    max-width: 800px;
-    margin: 20px auto;
-    padding: 15px;
-    background: #1b1b1b;
+    max-width: 850px;
+    margin: 20px auto 40px;
+    padding: 20px;
+    background: #1b1d22;
     border-radius: 18px;
+}
+
+#viewerTitle {
+    color: #00bcd4;
+    margin-bottom: 12px;
+}
+
+#status {
+    padding: 12px;
+    color: #ddd;
+    overflow-wrap: anywhere;
 }
 
 model-viewer {
     width: 100%;
     height: 450px;
-    background: #292929;
-    border-radius: 12px;
-}
-
-#status {
-    padding: 15px;
-    color: #00bcd4;
+    background: #292b30;
+    border-radius: 14px;
+    --poster-color: #292b30;
 }
 
 .ar-button {
@@ -104,29 +135,40 @@ model-viewer {
     padding: 14px 20px;
     background: #00bcd4;
     color: white;
+    font-weight: bold;
 }
 
-.close {
+.close-button {
     background: #e53935;
-    margin: 15px;
+    margin-top: 15px;
+}
+
+footer {
+    color: #777;
+    padding: 25px;
 }
 
 @media(max-width:600px) {
+
+    header h1 {
+        font-size: 27px;
+    }
+
     .container {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
     }
 
     .card img {
-        height: 120px;
+        height: 125px;
     }
 
     .details {
-        padding: 12px 5px;
+        padding: 12px 6px;
     }
 
     .details h2 {
-        font-size: 17px;
+        font-size: 16px;
     }
 
     .details button {
@@ -137,66 +179,48 @@ model-viewer {
     model-viewer {
         height: 380px;
     }
+
 }
+
 </style>
 </head>
 
 <body>
 
+<header>
+
 <h1>Furniture AR Viewer</h1>
 
-<div class="container">
+<p>Explore furniture in 3D and visualize it in your room.</p>
 
-<script>
-const furniture = [
-    ["Chair", "chair"],
-    ["Table", "table"],
-    ["Bed", "bed"],
-    ["Sofa", "sofa"],
-    ["Locker", "locker"],
-    ["TV", "tv"],
-    ["Armchair", "armchair"],
-    ["Carpet", "carpet"],
-    ["Dressing Table", "dressing_table"],
-    ["L Kitchen", "l_kitchen"],
-    ["Modular Kitchen", "modular_kitchen"],
-    ["Flower Pot", "flowerpot"]
-];
+</header>
 
-document.write(
-    furniture.map(([name, file]) => `
-        <div class="card">
-            <img src="assets/${file}.png" alt="${name}">
-            <div class="details">
-                <h2>${name}</h2>
-                <button onclick="openFurniture('${name}', '${file}')">
-                    View in AR
-                </button>
-            </div>
-        </div>
-    `).join("")
-);
-</script>
 
-</div>
+<!-- Furniture collection -->
+
+<div class="container" id="furnitureContainer"></div>
+
+
+<!-- 3D and AR viewer -->
 
 <section id="viewerSection">
 
     <h2 id="viewerTitle">Furniture Preview</h2>
 
-    <p id="status">Select furniture</p>
+    <p id="status">Select a furniture item.</p>
 
     <model-viewer
         id="viewer"
         camera-controls
         auto-rotate
+        rotation-per-second="20deg"
+        shadow-intensity="1"
+        exposure="1"
         ar
         ar-modes="scene-viewer webxr quick-look"
         ar-scale="auto"
-        shadow-intensity="1"
-        exposure="1"
         loading="eager"
-        alt="3D furniture model">
+        reveal="auto">
 
         <button slot="ar-button" class="ar-button">
             VIEW IN YOUR ROOM
@@ -204,62 +228,245 @@ document.write(
 
     </model-viewer>
 
-    <button class="close" onclick="closeViewer()">
+    <br>
+
+    <button class="close-button" onclick="closeViewer()">
         Close Viewer
     </button>
 
 </section>
 
+
+<footer>
+Furniture AR Viewer | 3D Interior Experience
+</footer>
+
+
 <script>
+
+// Furniture data
+
+const furniture = [
+
+    {name:"Chair", file:"chair"},
+    {name:"Table", file:"table"},
+    {name:"Bed", file:"bed"},
+    {name:"Sofa", file:"sofa"},
+    {name:"Locker", file:"locker"},
+    {name:"TV", file:"tv"},
+    {name:"Armchair", file:"armchair"},
+    {name:"Carpet", file:"carpet"},
+    {name:"Dressing Table", file:"dressing_table"},
+    {name:"L Kitchen", file:"l_kitchen"},
+    {name:"Modular Kitchen", file:"modular_kitchen"},
+    {name:"Flower Pot", file:"flowerpot"}
+
+];
+
+
+// Create furniture cards
+
+const container = document.getElementById("furnitureContainer");
+
+furniture.forEach(item => {
+
+    const card = document.createElement("div");
+
+    card.className = "card";
+
+    const img = document.createElement("img");
+    img.src = "assets/" + item.file + ".png";
+    img.alt = item.name;
+
+    img.onerror = () => {
+        img.alt = "Image unavailable";
+    };
+
+    const details = document.createElement("div");
+    details.className = "details";
+
+    const heading = document.createElement("h2");
+    heading.textContent = item.name;
+
+    const button = document.createElement("button");
+    button.textContent = "View in 3D / AR";
+
+    button.onclick = () => {
+        openFurniture(item.name, item.file);
+    };
+
+    details.appendChild(heading);
+    details.appendChild(button);
+
+    card.appendChild(img);
+    card.appendChild(details);
+
+    container.appendChild(card);
+
+});
+
+
+// Viewer references
+
 const viewer = document.getElementById("viewer");
+
 const section = document.getElementById("viewerSection");
+
 const status = document.getElementById("status");
+
 const title = document.getElementById("viewerTitle");
 
-function openFurniture(name, file) {
+
+// Model loading
+
+let loadTimeout;
+
+async function openFurniture(name, file) {
+
+    clearTimeout(loadTimeout);
 
     section.style.display = "block";
 
-    title.textContent = name + " Preview";
-    status.textContent = "Loading model...";
+    title.textContent = name + " - 3D Preview";
 
-    viewer.src = "models/" + file + ".glb";
+    status.textContent = "Checking GLB file...";
+
+    viewer.removeAttribute("src");
+
+    viewerSectionScroll();
+
+    const modelPath = "models/" + file + ".glb";
+
+    try {
+
+        // Check file availability
+
+        const response = await fetch(modelPath, {
+            method: "HEAD",
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+
+            throw new Error(
+                "File not found. HTTP " + response.status +
+                " | " + modelPath
+            );
+
+        }
+
+        // Load model
+
+        status.textContent = "Loading 3D model...";
+
+        viewer.src = modelPath;
+
+        loadTimeout = setTimeout(() => {
+
+            if (!viewer.loaded) {
+
+                status.textContent =
+                    "Loading timeout. Check the GLB file.";
+
+            }
+
+        }, 30000);
+
+    }
+
+    catch(error) {
+
+        console.error(error);
+
+        status.textContent = error.message;
+
+    }
+
+}
+
+
+// Model successfully loaded
+
+viewer.addEventListener("load", () => {
+
+    clearTimeout(loadTimeout);
+
+    status.textContent = "3D model loaded successfully!";
+
+    console.log("Model loaded:", viewer.src);
+
+});
+
+
+// Model error
+
+viewer.addEventListener("error", event => {
+
+    clearTimeout(loadTimeout);
+
+    console.error("GLB error:", event);
+
+    status.textContent =
+        "GLB rendering failed. Check whether the file is a valid GLB model.";
+
+});
+
+
+// AR availability and state
+
+viewer.addEventListener("ar-status", event => {
+
+    console.log("AR status:", event.detail.status);
+
+    status.textContent =
+        "AR status: " + event.detail.status;
+
+});
+
+
+// AR availability check
+
+viewer.addEventListener("load", () => {
+
+    if (viewer.canActivateAR) {
+
+        status.textContent =
+            "Model loaded. AR available. Tap VIEW IN YOUR ROOM.";
+
+    } else {
+
+        status.textContent =
+            "Model loaded. AR is not available on this device/browser.";
+
+    }
+
+});
+
+
+function viewerSectionScroll() {
 
     section.scrollIntoView({
         behavior: "smooth",
         block: "center"
     });
+
 }
 
-viewer.addEventListener("load", () => {
 
-    status.textContent = viewer.canActivateAR
-        ? "Model loaded. AR is available. Tap VIEW IN YOUR ROOM."
-        : "Model loaded. AR is not available on this browser/device.";
-
-});
-
-viewer.addEventListener("error", () => {
-
-    status.textContent =
-        "Model loading failed. Check your GLB file and path.";
-
-});
-
-viewer.addEventListener("ar-status", (event) => {
-
-    status.textContent = "AR: " + event.detail.status;
-
-});
+// Close viewer
 
 function closeViewer() {
 
+    clearTimeout(loadTimeout);
+
     viewer.pause();
+
     viewer.removeAttribute("src");
 
     section.style.display = "none";
 
 }
+
 </script>
 
 </body>
